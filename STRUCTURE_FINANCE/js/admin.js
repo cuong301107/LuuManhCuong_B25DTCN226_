@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "10:00, 15/10/2023",
       seats: ["F12", "F13"],
       total: 180000,
-      status: "sapchieu",
+      status: "paid",
     },
     {
       id: "VE-1002",
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "13:30, 15/10/2023",
       seats: ["G5"],
       total: 90000,
-      status: "dangchieu",
+      status: "pending",
     },
     {
       id: "VE-1003",
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "19:00, 16/10/2023",
       seats: ["H7", "H8"],
       total: 180000,
-      status: "sapchieu",
+      status: "paid",
     },
     {
       id: "VE-1004",
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "21:00, 16/10/2023",
       seats: ["K10"],
       total: 90000,
-      status: "dangchieu",
+      status: "pending",
     },
     {
       id: "VE-1005",
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "17:30, 17/10/2023",
       seats: ["C3", "C4", "C5"],
       total: 270000,
-      status: "ngungchieu",
+      status: "cancelled",
     },
     {
       id: "VE-1006",
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "20:00, 17/10/2023",
       seats: ["A1"],
       total: 90000,
-      status: "sapchieu",
+      status: "paid",
     },
     {
       id: "VE-1007",
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "14:00, 18/10/2023",
       seats: ["E6", "E7"],
       total: 180000,
-      status: "dangchieu",
+      status: "pending",
     },
     {
       id: "VE-1008",
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "16:30, 18/10/2023",
       seats: ["J2"],
       total: 90000,
-      status: "ngungchieu",
+      status: "cancelled",
     },
     {
       id: "VE-1009",
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "09:00, 19/10/2023",
       seats: ["B8", "B9"],
       total: 180000,
-      status: "sapchieu",
+      status: "paid",
     },
     {
       id: "VE-1010",
@@ -88,34 +88,43 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime: "11:00, 19/10/2023",
       seats: ["D4"],
       total: 90000,
-      status: "dangchieu",
+      status: "pending",
+    },
+    {
+      id: "VE-1014",
+      customer: "Đỗ Thị F",
+      movie: "The Batman",
+      showtime: "20:00, 17/10/2023",
+      seats: ["A1"],
+      total: 290000,
+      status: "paid",
     },
     {
       id: "VE-1011",
-      customer: "Phan Văn L",
-      movie: "John Wick: Chapter 4",
-      showtime: "22:00, 20/10/2023",
-      seats: ["M1", "M2"],
-      total: 180000,
-      status: "sapchieu",
+      customer: "Đỗ Thị F",
+      movie: "The Batman",
+      showtime: "20:00, 17/10/2023",
+      seats: ["A1"],
+      total: 90000,
+      status: "paid",
     },
     {
       id: "VE-1012",
-      customer: "Vũ Thị M",
-      movie: "Guardians of the Galaxy Vol. 3",
-      showtime: "18:00, 20/10/2023",
-      seats: ["L5"],
+      customer: "Đỗ Thị F",
+      movie: "The Batman",
+      showtime: "20:00, 17/10/2023",
+      seats: ["A1"],
       total: 90000,
-      status: "dangchieu",
+      status: "paid",
     },
     {
       id: "VE-1013",
-      customer: "Nguyễn Văn N",
-      movie: "The Marvels",
-      showtime: "15:00, 21/10/2023",
-      seats: ["G9", "G10"],
-      total: 180000,
-      status: "ngungchieu",
+      customer: "Đỗ Thị F",
+      movie: "The Batman",
+      showtime: "20:00, 17/10/2023",
+      seats: ["A1"],
+      total: 90000,
+      status: "paid",
     },
   ];
 
@@ -172,7 +181,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: 5,
       titleVi: "Avatar: Dòng Nước",
       genres: "Phiêu lưu, Viễn tưởng",
-      duration: 192,
+      duration: 142,
       posterUrl:
         "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
       description: "Jake Sully và Neytiri bảo vệ gia đình trước hiểm nguy mới.",
@@ -283,6 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
     localStorage.setItem("tickets", JSON.stringify(tickets));
     localStorage.setItem("movies", JSON.stringify(movies));
   }
+  saveData();
 
   // format
   function formatMoney(n) {
