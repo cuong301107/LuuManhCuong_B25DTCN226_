@@ -4,21 +4,22 @@
   box-sizing: border-box;
 }
 body {
+  width: 100%;
+  height: 100vh;
   font-family: "Roboto", sans-serif;
-  background: linear-gradient(
-    180deg,
-    rgba(35, 15, 17, 0.5) 0%,
-    rgba(35, 15, 17, 0.8) 100%
-  );
 }
 header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
   width: 100%;
-  height: auto;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 10px;
-  background-color: #181111;
+  background-color: #181111 !important;
 }
 header .big-icon {
   display: flex;
@@ -44,6 +45,16 @@ header ul li {
   padding: 10px;
   margin: 15px;
 }
+header ul li a {
+  color: white;
+  text-decoration: none;
+}
+header ul li a:hover,
+.comeToRegis a:hover {
+  color: darkred;
+  text-decoration: underline;
+  transition: 0.3s ease;
+}
 .login-btn {
   width: 120px;
   background-color: red;
@@ -55,14 +66,26 @@ header ul li {
   color: white;
   text-decoration: none;
 }
-/*main*/
+.login-btn:hover {
+  background-color: darkred;
+  transform: scale(1.05);
+  transition: 0.3s ease;
+}
+
+/*---------- main -----------*/
 main {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  height: calc(100vh - 100px);
+  margin-top: 100px;
+  /* height: 100vh;
+  margin-top: -100px; */
+  background: url(../assets/images/Background-register.png) no-repeat center
+    center/cover;
 }
 .card {
-  margin-top: 100px;
   max-width: 450px;
   border: 3px solid #3a2728;
   border-radius: 20px;
@@ -101,7 +124,9 @@ main {
   padding: 8px;
   background-color: #271b1b;
   border: 1px solid #553a3b;
+  color: white;
   border-radius: 5px;
+  margin: 5px;
 }
 .card form button {
   width: 95%;
@@ -114,7 +139,16 @@ main {
   margin: 15px;
   border-radius: 10px;
 }
-.about-pasword {
+.card form button:hover {
+  background-color: darkred;
+  transform: scale(1.05);
+  transition: 0.3s ease;
+}
+.card form button:hover {
+  background-color: darkred;
+}
+
+.about-password {
   display: flex;
   justify-content: space-between;
   flex-wrap: nowrap;
@@ -136,4 +170,14 @@ main {
 .comeToRegis a {
   color: red;
   text-decoration: none;
+  margin-left: 5px;
+}
+.error {
+  color: red;
+  font-size: 0.9em;
+  margin: 5px 0 10px;
+}
+#email-error,
+#password-error {
+  color: red;
 }
