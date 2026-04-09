@@ -81,12 +81,11 @@
           </div>
 
           <button class="book-ticket" id="addBtn" onclick="openModalByMode()">
-            <span>+</span>
-            <span id="btnText">Thêm vé</span>
+            <span id="btnText">+ Cập nhật</span>
           </button>
         </div>
 
-        <!-- Bảng vé -->
+        <!-- Bảng  -->
         <table class="ticket-table admin-table">
           <thead>
             <tr id="thead-tr">
@@ -162,61 +161,128 @@
         </div>
       </div>
     </section>
-    <!--  form vé -->
-      <div class="modal-overlay" id="ticketModal">
-  <div class="modal-content">
-    <h2>Thêm / sửa vé</h2>
-    <form id="ticketForm">
-      <input id="customer" placeholder="Khách hàng">
-      <span id="customerError" class="error"></span>
-
-      <select id="movieSelect"></select>
-      <span id="movieError" class="error"></span>
-
-      <input id="showtime" placeholder="10:00, 20/10/2024">
-      <span id="showtimeError" class="error"></span>
-
-      <input id="seats" placeholder="A1, A2">
-
-      <select id="ticketStatus">
-        <option value="pending">Chờ xử lý</option>
-        <option value="paid">Đã thanh toán</option>
-        <option value="cancelled">Đã hủy</option>
-      </select>
-
-      <button type="submit">Lưu</button>
-      <button type="button" onclick="closeTicketModal()">Hủy</button>
-    </form>
-  </div>
-</div>
-<!--  form phim-->
+    <!--  form phim -->
 <div class="modal-overlay" id="movieModal">
   <div class="modal-content">
-    <h2>Thêm / sửa phim</h2>
+    <h2>cập nhật phim</h2>
+
     <form id="movieForm">
-      <input id="title" placeholder="Tên phim">
-      <span id="titleError" class="error"></span>
+      <div class="form-group">
+        <label>Tên phim</label>
+        <input type="text" id="title">
+        <span class="error" id="titleError"></span>
+      </div>
 
-      <input id="genre" placeholder="Thể loại">
+      <div class="form-row">
+        <div class="form-group">
+          <label >Thể loại</label>
+          <select id="genre">
+            <option value="comedy">hài</option>
+            <option value="action">hành động</option>
+            <option value="adventure">phiêu lưu </option>
+            <option value="scifi">viễn tưởng</option>
+            <option value="animation">hoạt hình</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Thời lượng (phút)</label>
+          <input type="number"id="duration">
+          <span class="error" id="durationError"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ngày khởi chiếu</label>
+          <input type="date" id="releaseDate">
+        </div>
+        <div class="form-group">
+          <label>Trạng thái</label>
+          <select id="movieStatus">
+            <option value="dangchieu">đang chiếu</option>
+            <option value="sapchieu">sắp chiếu</option>
+            <option value="ngungchieu">ngừng chiếu</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Giá vé</label>
+        <input type="number" id="ticketPrice">
+      </div>
 
-      <input id="duration" type="number">
-      <span id="durationError" class="error"></span>
+      <div class="form-group">
+        <label>URL ảnh</label>
+        <input type="text" id="posterUrl">
+      </div>
 
-      <input id="releaseDate" type="date">
-      <span id="releaseDateError" class="error"></span>
-
-      <input id="price" type="number">
-      <span id="priceError" class="error"></span>
-
-      <textarea id="description"></textarea>
-
-      <button type="submit">Lưu</button>
-      <button type="button" onclick="closeMovieModal()">Hủy</button>
+      <div class="form-group">
+        <label>Mô tả</label>
+        <textarea id="description"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closemovieModal()">Hủy</button>
+        <button type="submit" class="btn-submit">Thêm</button>
+      </div>
     </form>
   </div>
 </div>
 
-    
+<!-- form vé -->
+ <div class="modal-overlay" id="ticketModal">
+  <div class="modal-content">
+    <h2>Thêm vé</h2>
+
+    <form id="ticketForm">
+      <div class="form-group">
+        <label >Khách hàng</label>
+        <input type="text" id="customerInput">
+        <span class="error" id="customerError"></span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label >Chọn phim</label>
+          <select id="movieSelect">
+              <option value="Dune: Hành Tinh Cát">Dune: Hành Tinh Cát</option>
+              <option value="Kung Fu Panda 4">Kung Fu Panda 4</option>
+              <option value="Godzilla x Kong">Godzilla x Kong</option>
+              <option value="Exhuma">Exhuma</option>
+              <option value="Avatar: Dòng Nước">Avatar: Dòng Nước</option>
+          </select>
+          <span class="error" id="movieError"></span>
+        </div>
+        <div class="form-group">
+          <label>Suất chiếu</label>
+          <input type="text" id="showtimeInput">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Ghế</label>
+        <input type="text" id="seatsInput">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Giá vé</label>
+          <input type="number" id="price">
+          <span class="error" id="priceError"></span>
+        </div>
+        <div class="form-group">
+          <label>Trạng thái</label>
+          <select id="ticketStatus">
+            <option value="pending">Chờ xử lý</option>
+            <option value="paid">Đã thanh toán </option>
+            <option value="cancelled">Đã hủy</option> 
+          </select>
+        </div>
+        <!-- <input type="text" id="showtimeInput"> -->
+        <span class="error" id="showtimeError"></span>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeTicketModal()">Hủy</button>
+        <button type="submit" class="btn-submit">Xác nhận</button>
+      </div>
+    </form>
+  </div>
+</div>
     </div>
     <script src="../js/auth.js"></script>
     <script src="../js/admin.js"></script>

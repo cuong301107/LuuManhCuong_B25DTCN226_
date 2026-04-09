@@ -318,6 +318,8 @@ body {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* Modal box */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -330,7 +332,6 @@ body {
   align-items: center;
   z-index: 999;
 }
-/* Modal box */
 .modal-content {
   background: #1e1e1e;
   padding: 25px;
@@ -338,6 +339,11 @@ body {
   width: 400px;
   color: #fff;
   animation: fadeIn 0.3s ease;
+  width: 400px;
+  max-width: 90%;
+}
+#movieForm textarea {
+  height: 80px;
 }
 .modal-content h2 {
   margin-bottom: 15px;
@@ -448,28 +454,7 @@ body {
   color: #e50914;
 }
 
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(8px);
-
-  display: none;
-  justify-content: center;
-  align-items: center;
-}
 /* modal box */
-.modal-content {
-  width: 600px;
-  background: linear-gradient(135deg, #1a0000, #2b0000);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 0, 0, 0.2);
-  padding: 20px 25px;
-  color: white;
-}
 
 /* header */
 .modal-header {
@@ -503,8 +488,12 @@ body {
   gap: 12px;
 }
 
-.form-group {
+.form-row .form-group {
   flex: 1;
+  min-width: 0;
+}
+
+.form-group {
   display: flex;
   flex-direction: column;
 }
@@ -535,10 +524,11 @@ body {
   box-shadow: 0 0 6px rgba(229, 9, 20, 0.4);
 }
 
-/* textarea */
 textarea {
+  width: 100%;
   height: 80px;
-  resize: none;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* buttons */
@@ -573,10 +563,23 @@ option {
   color: black;
 }
 .error {
-  color: white;
+  color: red;
   font-size: 13px;
   margin-top: 4px;
   display: block;
+}
+select {
+  color: white;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.ticket-table td button:hover {
+  transform: scale(1.05);
 }
 
 /* Animation */

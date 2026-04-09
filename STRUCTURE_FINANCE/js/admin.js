@@ -262,11 +262,9 @@ document.addEventListener("DOMContentLoaded", function () {
       releaseDate: "2024-08-20",
     },
   ];
-  // const defaultTickets = JSON.parse(localStorage.getItem("tickets")) || [];
-  // const defaultMovies = JSON.parse(localStorage.getItem("movies")) || [];
 
-  let tickets = [...defaultTickets];
-  let movies = [...defaultMovies];
+  let tickets = JSON.parse(localStorage.getItem("tickets")) || defaultTickets;
+  let movies = JSON.parse(localStorage.getItem("movies")) || defaultMovies;
 
   let filteredTickets = [...tickets];
   let filteredMovies = [...movies];
@@ -287,12 +285,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const ticketForm = document.getElementById("ticketForm");
   const movieForm = document.getElementById("movieForm");
 
+  // const status = document.getElementById("ticketStatus").value;
+  // const posterUrl = document.getElementById("posterUrl").value;
+
   // lưu lên local
   function saveData() {
     localStorage.setItem("tickets", JSON.stringify(tickets));
     localStorage.setItem("movies", JSON.stringify(movies));
   }
-  saveData();
+  // saveData();
 
   // format
   function formatMoney(n) {
@@ -484,9 +485,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // xóa
   window.deleteTicket = (id) => {
-    tickets = tickets.filter((t) => t.id !== id);
-    applyFilter();
-    saveData();
+    Swal.fire({
+      title: "Xóa vé?",
+      icon: "warning",
+      showCancelButton: true,
+    }).then((res) => {
+      if (res.isConfirmed) {
+        tickets = tickets.filter((t) => t.id !== id);
+        applyFilter();
+        saveData();
+      }
+    });
   };
 
   window.deleteMovie = (id) => {
@@ -499,10 +508,10 @@ document.addEventListener("DOMContentLoaded", function () {
   window.editTicket = (id) => {
     const t = tickets.find((x) => x.id === id);
 
-    customer.value = t.customer;
+    customerInput.value = t.customer;
     movieSelect.value = t.movie;
-    showtime.value = t.showtime;
-    seats.value = t.seats.join(", ");
+    showtimeInput.value = t.showtime;
+    seatsInput.value = t.seats.join(", ");
 
     currentEditId = id;
     openTicketModal();
@@ -515,7 +524,7 @@ document.addEventListener("DOMContentLoaded", function () {
     genre.value = m.genres;
     duration.value = m.duration;
     releaseDate.value = m.releaseDate;
-    price.value = m.ticketPrice;
+    ticketPrice.value = m.ticketPrice;
     description.value = m.description;
 
     currentEditId = id;
@@ -526,20 +535,24 @@ document.addEventListener("DOMContentLoaded", function () {
   window.openModalByMode = () => {
     mode === "ticket" ? openTicketModal() : openMovieModal();
   };
-
   window.openTicketModal = () => {
-    ticketForm.reset();
+    if (!currentEditId) ticketForm.reset();
     loadMovieOptions();
-    document.getElementById("ticketModal").style.display = "flex";
+    ticketModal.style.display = "flex";
   };
-
   window.openMovieModal = () => {
-    movieForm.reset();
-    document.getElementById("movieModal").style.display = "flex";
+    if (!currentEditId) movieForm.reset();
+    movieModal.style.display = "flex";
   };
 
-  window.closeTicketModal = () => (ticketModal.style.display = "none");
-  window.closeMovieModal = () => (movieModal.style.display = "none");
+  window.closeTicketModal = () => {
+    ticketModal.style.display = "none";
+    currentEditId = null;
+  };
+  window.closeMovieModal = () => {
+    movieModal.style.display = "none";
+    currentEditId = null;
+  };
 
   // load phim
   function loadMovieOptions() {
@@ -569,6 +582,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const movie = movieSelect.value;
     const showtime = showtimeInput.value.trim();
     const seats = seatsInput.value.split(",").map((s) => s.trim());
+    const status = document.getElementById("ticketStatus").value;
 
     if (!customer) return setError("customerError", "Không được trống");
     if (!movie) return setError("movieError", "Chọn phim");
@@ -582,7 +596,7 @@ document.addEventListener("DOMContentLoaded", function () {
       showtime,
       seats,
       total: seats.length * price,
-      status: "pending",
+      status,
     };
 
     if (currentEditId) {
@@ -605,11 +619,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const t = title.value.trim();
     const d = +duration.value;
-    const p = +price.value;
-
+    const p = +ticketPrice.value;
     if (!t) return setError("titleError", "Không để trống");
     if (d <= 0 || d > 180) return setError("durationError", "1-180 phút");
     if (p < 0) return setError("priceError", "Không âm");
+
+    const status = document.getElementById("movieStatus").value;
+    const posterUrl = document.getElementById("posterUrl").value;
 
     const newMovie = {
       id: currentEditId || Date.now(),
@@ -619,8 +635,8 @@ document.addEventListener("DOMContentLoaded", function () {
       releaseDate: releaseDate.value,
       ticketPrice: p,
       description: description.value,
-      status: "sapchieu",
-      posterUrl: "",
+      status,
+      posterUrl,
     };
 
     if (currentEditId) {
